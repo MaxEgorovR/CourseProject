@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Личный кабинет</title>
+    <style>
+        /* Простые стили для таблиц */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .admin-btn { background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin-left: 15px; }
+        .admin-btn:hover { background-color: #c82333; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">ИндиКурс</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="#" id="logout-link">Выйти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section>
+        <div class="container" style="display: block;">
+            <h2>Личный кабинет</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <img id="avatar-img" src="" alt="Avatar" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 2px solid #007bff;">
+                </div>
+                <div id="admin-panel-placeholder"></div>
+            </div>
+
+            <!-- Форма изменения данных -->
+            <div class="form-container">
+                <h3>Редактирование профиля</h3>
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="username">Логин</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Новый пароль</label>
+                        <input type="password" id="password" name="password">
+                    </div>
+                    <div class="form-group">
+                        <label for="avatar">Аватар (изображение)</label>
+                        <input type="file" id="avatar" accept="image/*">
+                    </div>
+                    <button type="submit" class="submit-btn">Сохранить изменения</button>
+                </form>
+            </div>
+
+            <!-- Блок с заявками пользователя -->
+            <div class="form-container" style="margin-top: 40px;">
+                <h3>Мои заявки</h3>
+                <div id="user-applications">
+                    <!-- Здесь будет таблица заявок -->
+                </div>
+            </div>
+
+            <!-- История вычислений -->
+            <div class="form-container" style="margin-top: 40px;">
+                <h3>История вычислений</h3>
+                <div id="history-list">
+                    <!-- Здесь будет таблица или список -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const API_BASE = 'https://localhost:7265';
+        let userId = localStorage.getItem('userId');
+        let currentUserEmail = '';
+
+        if (!userId) {
+            alert('Вы не авторизованы');
+            window.location.href = 'authPage.html';
+        }
+
+        // Загрузка данных пользователя
+        async function loadUserData() {
+            try {
+                const res = await fetch(`${API_BASE}/user/${userId}`);
+                if (!res.ok) throw new Error('Не удалось загрузить данные');
+                const user = await res.json();
+                currentUserEmail = user.email;
+                document.getElementById('username').value = user.username || '';
+                document.getElementById('email').value = user.email || '';
+                const avatarImg = document.getElementById('avatar-img');
+                if (user.avatar) avatarImg.src = user.avatar;
+
+                // Показываем кнопку админки, если email административный
+                const adminPlaceholder = document.getElementById('admin-panel-placeholder');
+                if (user.email === 'maxon.edition31@gmail.com') {
+                    adminPlaceholder.innerHTML = '<button id="admin-btn" class="admin-btn">Панель администратора</button>';
+                    document.getElementById('admin-btn').addEventListener('click', () => {
+                        window.location.href = 'adminPage.html';
+                    });
+                } else {
+                    adminPlaceholder.innerHTML = '';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Ошибка загрузки профиля');
+            }
+        }
+
+        // Загрузка заявок пользователя
+        async function loadUserApplications() {
+            try {
+                const res = await fetch(`${API_BASE}/user/${userId}/applications`);
+                if (!res.ok) throw new Error('Не удалось загрузить заявки');
+                const apps = await res.json();
+                const container = document.getElementById('user-applications');
+                if (apps.length === 0) {
+                    container.innerHTML = '<p>У вас пока нет заявок.</p>';
+                    return;
+                }
+                const table = document.createElement('table');
+                table.innerHTML = `
+                    <thead>
+                        <tr><th>ID</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Комментарий</th><th>Статус</th></tr>
+                    </thead>
+                    <tbody>
+                        ${apps.map(app => `
+                            <tr>
+                                <td>${app.id}</td>
+                                <td>${escapeHtml(app.name)}</td>
+                                <td>${escapeHtml(app.phone)}</td>
+                                <td>${escapeHtml(app.email)}</td>
+                                <td>${escapeHtml(app.comment)}</td>
+                                <td>${escapeHtml(app.status)}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                `;
+                container.innerHTML = '';
+                container.appendChild(table);
+            } catch (err) {
+                console.error(err);
+                alert('Ошибка загрузки заявок');
+            }
+        }
+
+        // Загрузка истории вычислений
+        async function loadHistory() {
+            try {
+                const res = await fetch(`${API_BASE}/user/${userId}/history`);
+                if (!res.ok) throw new Error('Не удалось загрузить историю');
+                const history = await res.json();
+                const container = document.getElementById('history-list');
+                if (history.length === 0) {
+                    container.innerHTML = '<p>История пуста</p>';
+                    return;
+                }
+                const table = document.createElement('table');
+                table.innerHTML = `
+                    <thead><tr><th>Выражение</th><th>Результат</th></tr></thead>
+                    <tbody>
+                        ${history.map(h => `<tr><td>${escapeHtml(h.expression)}</td><td>${h.result}</td></tr>`).join('')}
+                    </tbody>
+                `;
+                container.innerHTML = '';
+                container.appendChild(table);
+            } catch (err) {
+                console.error(err);
+                alert('Ошибка загрузки истории');
+            }
+        }
+
+        // Вспомогательная функция для экранирования HTML
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // Обновление профиля
+        const profileForm = document.getElementById('profile-form');
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const updateData = {};
+            if (username) updateData.username = username;
+            if (email) updateData.email = email;
+            if (password) updateData.password = password;
+
+            try {
+                const res = await fetch(`${API_BASE}/user/${userId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updateData)
+                });
+                if (!res.ok) throw new Error('Ошибка обновления');
+                const updated = await res.json();
+                alert('Данные обновлены');
+                localStorage.setItem('userId', updated.id);
+                loadUserData(); // обновляем отображение (в т.ч. email для кнопки админа)
+            } catch (err) {
+                console.error(err);
+                alert('Не удалось сохранить изменения');
+            }
+        });
+
+        // Загрузка аватарки
+        const avatarInput = document.getElementById('avatar');
+        avatarInput.addEventListener('change', async () => {
+            const file = avatarInput.files[0];
+            if (!file) return;
+            const formData = new FormData();
+            formData.append('avatar', file);
+            try {
+                const res = await fetch(`${API_BASE}/user/${userId}/avatar`, {
+                    method: 'POST',
+                    body: formData
+                });
+                if (!res.ok) throw new Error('Ошибка загрузки аватарки');
+                await res.json();
+                alert('Аватар обновлён');
+                await loadUserData();
+            } catch (err) {
+                console.error(err);
+                alert('Не удалось загрузить аватар');
+            }
+        });
+
+        // Выход
+        document.getElementById('logout-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('userId');
+            window.location.href = 'index.html';
+        });
+
+        // Инициализация
+        loadUserData();
+        loadUserApplications();
+        loadHistory();
+    </script>
+</body>
+</html>

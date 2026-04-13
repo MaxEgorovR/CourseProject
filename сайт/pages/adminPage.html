@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: middle; }
+        th { background-color: #f2f2f2; }
+        select, button { padding: 5px 10px; margin: 2px; }
+        .status-select { width: 130px; }
+        .update-btn { background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .update-btn:hover { background-color: #218838; }
+        .logout-btn { background-color: #dc3545; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer; }
+        .logout-btn:hover { background-color: #c82333; }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">ИндиКурс - Администрирование</div>
+            <nav>
+                <ul>
+                    <li><a href="userPage.html">Личный кабинет</a></li>
+                    <li><a href="index.html">Главная</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section>
+        <div class="container" style="display: block;">
+            <div class="header-actions">
+                <h2>Управление заявками</h2>
+                <button id="logout-admin" class="logout-btn">Выйти</button>
+            </div>
+            <div id="applications-list">
+                <p>Загрузка заявок...</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const API_BASE = 'https://localhost:7265';
+        let userId = localStorage.getItem('userId');
+
+        // Проверка авторизации и прав администратора
+        async function checkAdminAccess() {
+            if (!userId) {
+                alert('Вы не авторизованы');
+                window.location.href = 'authPage.html';
+                return false;
+            }
+            try {
+                const res = await fetch(`${API_BASE}/user/${userId}`);
+                if (!res.ok) throw new Error('Не удалось получить данные пользователя');
+                const user = await res.json();
+                if (user.email !== 'maxon.edition31@gmail.com') {
+                    alert('Доступ запрещён. Только для администратора.');
+                    window.location.href = 'userPage.html';
+                    return false;
+                }
+                return true;
+            } catch (err) {
+                console.error(err);
+                alert('Ошибка проверки прав');
+                window.location.href = 'index.html';
+                return false;
+            }
+        }
+
+        // Загрузка всех заявок
+        async function loadApplications() {
+            try {
+                const res = await fetch(`${API_BASE}/admin/applications?userId=${userId}`);
+                if (res.status === 403) {
+                    alert('Недостаточно прав для просмотра этой страницы');
+                    window.location.href = 'userPage.html';
+                    return;
+                }
+                if (!res.ok) throw new Error('Ошибка загрузки заявок');
+                const apps = await res.json();
+                const container = document.getElementById('applications-list');
+                if (apps.length === 0) {
+                    container.innerHTML = '<p>Заявок пока нет.</p>';
+                    return;
+                }
+
+                const table = document.createElement('table');
+                table.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Пользователь ID</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Комментарий</th><th>Статус</th><th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applications-tbody"></tbody>
+                `;
+                container.innerHTML = '';
+                container.appendChild(table);
+
+                const tbody = document.getElementById('applications-tbody');
+                apps.forEach(app => {
+                    const row = tbody.insertRow();
+                    row.insertCell(0).textContent = app.id;
+                    row.insertCell(1).textContent = app.userId;
+                    row.insertCell(2).textContent = app.name;
+                    row.insertCell(3).textContent = app.phone;
+                    row.insertCell(4).textContent = app.email;
+                    row.insertCell(5).textContent = app.comment;
+                    
+                    const statusCell = row.insertCell(6);
+                    const select = document.createElement('select');
+                    select.className = 'status-select';
+                    const statuses = ['Новая', 'В обработке', 'Завершена', 'Отклонена'];
+                    statuses.forEach(s => {
+                        const option = document.createElement('option');
+                        option.value = s;
+                        option.textContent = s;
+                        if (s === app.status) option.selected = true;
+                        select.appendChild(option);
+                    });
+                    statusCell.appendChild(select);
+
+                    const actionCell = row.insertCell(7);
+                    const updateBtn = document.createElement('button');
+                    updateBtn.textContent = 'Обновить';
+                    updateBtn.className = 'update-btn';
+                    updateBtn.addEventListener('click', async () => {
+                        const newStatus = select.value;
+                        try {
+                            const res = await fetch(`${API_BASE}/admin/application/${app.id}/status?newStatus=${encodeURIComponent(newStatus)}&userId=${userId}`, {
+                                method: 'PUT'
+                            });
+                            if (res.status === 403) {
+                                alert('Недостаточно прав');
+                                window.location.href = 'userPage.html';
+                                return;
+                            }
+                            if (!res.ok) throw new Error('Ошибка обновления статуса');
+                            const data = await res.json();
+                            alert(`Статус заявки #${data.id} изменён на "${data.status}"`);
+                            loadApplications(); // обновляем таблицу
+                        } catch (err) {
+                            console.error(err);
+                            alert('Не удалось обновить статус');
+                        }
+                    });
+                    actionCell.appendChild(updateBtn);
+                });
+            } catch (err) {
+                console.error(err);
+                document.getElementById('applications-list').innerHTML = '<p style="color:red;">Ошибка загрузки заявок</p>';
+            }
+        }
+
+        // Выход из системы
+        document.getElementById('logout-admin').addEventListener('click', () => {
+            localStorage.removeItem('userId');
+            window.location.href = 'index.html';
+        });
+
+        // Инициализация
+        (async () => {
+            const hasAccess = await checkAdminAccess();
+            if (hasAccess) {
+                await loadApplications();
+            }
+        })();
+    </script>
+</body>
+</html>

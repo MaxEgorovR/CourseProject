@@ -1,0 +1,181 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\calculator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\calculator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\smtpsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\smtpsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\requests\\userupdaterequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\requests\\userupdaterequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\requests\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\requests\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\db\\calchistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\db\\calchistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\requests\\calcrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\requests\\calcrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\db\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\db\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|c:\\users\\user\\vscode\\courseproject\\vscode\\courseproject\\models\\db\\applicationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{90FAF208-0288-4FE4-B523-0B2246449D86}|CourseProject.csproj|solutionrelative:models\\db\\applicationform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SmtpSettings.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\SmtpSettings.cs",
+              "RelativeDocumentMoniker": "Models\\SmtpSettings.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\SmtpSettings.cs",
+              "RelativeToolTip": "Models\\SmtpSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:24:16.282Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RegisterRequest.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Requests\\RegisterRequest.cs",
+              "RelativeDocumentMoniker": "Models\\Requests\\RegisterRequest.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Requests\\RegisterRequest.cs",
+              "RelativeToolTip": "Models\\Requests\\RegisterRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:22:42.324Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserUpdateRequest.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Requests\\UserUpdateRequest.cs",
+              "RelativeDocumentMoniker": "Models\\Requests\\UserUpdateRequest.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Requests\\UserUpdateRequest.cs",
+              "RelativeToolTip": "Models\\Requests\\UserUpdateRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:21:40.189Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CalcRequest.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Requests\\CalcRequest.cs",
+              "RelativeDocumentMoniker": "Models\\Requests\\CalcRequest.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Requests\\CalcRequest.cs",
+              "RelativeToolTip": "Models\\Requests\\CalcRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:20:56.032Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ApplicationForm.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\DB\\ApplicationForm.cs",
+              "RelativeDocumentMoniker": "Models\\DB\\ApplicationForm.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\DB\\ApplicationForm.cs",
+              "RelativeToolTip": "Models\\DB\\ApplicationForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:15:55.796Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CalcHistory.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\DB\\CalcHistory.cs",
+              "RelativeDocumentMoniker": "Models\\DB\\CalcHistory.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\DB\\CalcHistory.cs",
+              "RelativeToolTip": "Models\\DB\\CalcHistory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:15:21.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\DB\\User.cs",
+              "RelativeDocumentMoniker": "Models\\DB\\User.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\DB\\User.cs",
+              "RelativeToolTip": "Models\\DB\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T17:14:29.138Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Calculator.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Calculator.cs",
+              "RelativeDocumentMoniker": "Models\\Calculator.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Models\\Calculator.cs",
+              "RelativeToolTip": "Models\\Calculator.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T16:28:30.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-08T16:03:34.705Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\User\\vscode\\courseProject\\vscode\\CourseProject\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAswJ4AAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T15:54:03.425Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

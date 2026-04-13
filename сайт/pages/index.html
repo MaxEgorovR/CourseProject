@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Указываем кодировку символов -->
+    <meta charset="UTF-8">
+    <!-- Настройка отображения на мобильных устройствах -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Заголовок страницы, отображается во вкладке браузера -->
+    <link rel="stylesheet" href="styles.css">
+    <title>Курс: Индивидуальная тема</title>
+    <style>
+
+    </style>
+</head>
+<body>
+
+    <!-- ========== ШАПКА / МЕНЮ (ПЛАВАЮЩЕЕ) ========== -->
+    <header>
+        <div class="container">
+            <div class="logo">ИндиКурс</div>
+            <nav>
+                <ul>
+                    <!-- Ссылки-якоря: атрибут href="#id_блока" ведет к элементу с таким id -->
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#tariffs">Тарифы</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <!-- Кнопка подать заявку в меню -->
+                    <li><a href="#application" class="menu-btn">Подать заявку</a></li>
+                    <a href="authPage.html" class="menu-btn">Войти</a>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
+
+    <!-- 1. БЛОК: БАННЕР (Главная) -->
+    <section id="home" class="banner">
+        <div class="container" style="display: block; text-align: center;">
+            <!-- display:block и text-align center чтобы текст был по центру -->
+            <h1>Индивидуальный курс по вашей теме</h1>
+            <p>Полностью персонализированная программа. Старт в любое время.</p>
+            <!-- Кнопка в баннере ведет к форме заявки -->
+            <a href="#application" class="btn">Подать заявку</a>
+        </div>
+    </section>
+
+    <!-- 2. БЛОК: ПРЕИМУЩЕСТВА -->
+    <section id="advantages">
+        <div class="container" style="display: block;">
+            <h2>Наши преимущества</h2>
+            <!-- Ряд из карточек, flex расставит их по центру -->
+            <div class="row">
+                <div class="advantage-card">
+                    <div class="icon">⏱️</div>
+                    <h3>Гибкий график</h3>
+                    <p>Занимайтесь в любое время без привязки к расписанию</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="icon">🧑‍🏫</div>
+                    <h3>Личный наставник</h3>
+                    <p>Опытный преподаватель закреплен только за вами</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="icon">📚</div>
+                    <h3>Программа под вас</h3>
+                    <p>Материалы составляются под ваш уровень и цели</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="icon">💬</div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Отвечаем на вопросы в любое время суток</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. БЛОК: ТАРИФЫ (3 колонки) -->
+    <section id="tariffs" style="background-color: #f0f8ff;"> <!-- Светло-голубой фон для разнообразия -->
+        <div class="container" style="display: block;">
+            <h2>Выберите тариф</h2>
+            <div class="row">
+                <div class="tariff-card">
+                    <h3>Базовый</h3>
+                    <p style="font-size: 32px; color: #007bff; margin: 20px 0;">5 000 ₽</p>
+                    <p>4 занятия в месяц</p>
+                    <p>Проверка домашек</p>
+                    <p>Чат с преподавателем</p>
+                    <br>
+                    <a href="#application" class="btn">Выбрать</a>
+                </div>
+                <div class="tariff-card">
+                    <h3>Стандарт</h3>
+                    <p style="font-size: 32px; color: #007bff; margin: 20px 0;">9 000 ₽</p>
+                    <p>8 занятий в месяц</p>
+                    <p>Индивидуальные материалы</p>
+                    <p>Разбор ошибок</p>
+                    <br>
+                    <a href="#application" class="btn">Выбрать</a>
+                </div>
+                <div class="tariff-card">
+                    <h3>Премиум</h3>
+                    <p style="font-size: 32px; color: #007bff; margin: 20px 0;">15 000 ₽</p>
+                    <p>12 занятий в месяц</p>
+                    <p>Личный куратор</p>
+                    <p>Доп. материалы</p>
+                    <br>
+                    <a href="#application" class="btn">Выбрать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. БЛОК: О НАС (Текст слева, картинка справа) -->
+    <section id="about">
+        <div class="container" style="display: block;">
+            <h2>О нас</h2>
+            <div class="about-row">
+                <div class="about-text">
+                    <h3 style="margin-bottom: 20px;">Мы создаем образование будущего</h3>
+                    <p>Наша платформа объединяет опытных преподавателей и студентов, которые хотят получить максимум от обучения. Индивидуальный подход — не просто слова. Мы адаптируем программу под ваш ритм жизни, текущие знания и конечную цель.</p>
+                    <p style="margin-top: 20px;">Более 1000 студентов уже прошли обучение и достигли результатов: от повышения на работе до смены профессии.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Картинка-заглушка от placeholder.com -->
+                    <img src="https://lomonosovsky.mos.ru/New%20Folder/08ad40c830b24b613563564e11f7009f.jpg" alt="О нас">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. БЛОК: ПОДАТЬ ЗАЯВКУ (ФОРМА) -->
+    <section id="application" style="background-color: #e9ecef;">
+        <div class="container" style="display: block;">
+            <h2>Запись на курс</h2>
+            <div class="form-container">
+                <!-- Форма. action="#" — отправка на ту же страницу -->
+                <form>
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Номер телефона</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Почта</label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Комментарий</label>
+                        <textarea id="comment" name="comment" rows="4" placeholder="Ваши пожелания или вопросы"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="calculator" style="background-color: #fff;">
+        <div class="container" style="display: block;">
+            <h2>Онлайн-калькулятор</h2>
+            <div class="form-container">
+                <form id="calc-form">
+                    <div class="form-group">
+                        <label for="num1">Первое число</label>
+                        <input type="number" id="num1" placeholder="Введите число" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="operation">Операция</label>
+                        <select id="operation" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+                            <option value="+">Сложение (+)</option>
+                            <option value="-">Вычитание (-)</option>
+                            <option value="*">Умножение (*)</option>
+                            <option value="/">Деление (/)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="num2">Второе число</label>
+                        <input type="number" id="num2" placeholder="Введите число" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Посчитать на сервере</button>
+                </form>
+                
+                <div id="calc-result" style="margin-top: 20px; font-size: 24px; font-weight: bold; text-align: center; color: #007bff;">
+                </div>
+                <div id="calc-result-history" style="margin-top: 20px; font-size: 24px; font-weight: bold; text-align: center; color: #007bff;">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== ФУТЕР (точно такое же меню) ========== -->
+    <footer>
+        <div class="container">
+            <div class="logo">ИндиКурс</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#tariffs">Тарифы</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#application" class="menu-btn">Подать заявку</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="/main.js"></script>
+</body>
+</html>
